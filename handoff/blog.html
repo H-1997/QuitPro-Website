@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The QuitPro Blog — Nicotine psychology, science & guides | QuitPro</title>
+<meta name="description" content="Research-backed articles on quitting smoking, vaping, hookah, and IQOS. Read the QuitPro blog for nicotine psychology, behavioural science, and practical guides." />
+<link rel="canonical" href="https://quitpro.app/blog" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="The QuitPro Blog" />
+<meta property="og:description" content="Nicotine psychology, behavioural science, and practical guides for becoming someone who doesn't need nicotine." />
+<meta property="og:url" content="https://quitpro.app/blog" />
+<meta property="og:site_name" content="QuitPro" />
+
+<link rel="stylesheet" href="assets/qp-tokens.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--qp-surface);
+    color: var(--qp-on-surface);
+    font-family: var(--qp-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  button { font: inherit; }
+
+  /* ---------- NAV (matches Landing Page / Blog Article) ---------- */
+  .qp-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; padding: 18px 0;
+    transition: background-color .25s ease, backdrop-filter .25s ease, box-shadow .25s ease, padding .25s ease; }
+  .qp-nav.is-scrolled {
+    background: rgba(251, 249, 244, 0.72);
+    backdrop-filter: saturate(140%) blur(20px);
+    -webkit-backdrop-filter: saturate(140%) blur(20px);
+    box-shadow: 0 1px 0 rgba(27,28,25,0.04), 0 8px 24px rgba(27,28,25,0.04);
+    padding: 12px 0;
+  }
+  .qp-nav-inner { max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; }
+  .qp-logo { font-family: var(--qp-font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--qp-primary); display: inline-flex; align-items: center; gap: 8px; }
+  .qp-logo-mark { width: 26px; height: 26px; border-radius: 8px;
+    background: radial-gradient(120% 80% at 20% 0%, rgba(172, 208, 167, 0.5), transparent 60%),
+                linear-gradient(160deg, var(--qp-primary-container), var(--qp-primary));
+    display: inline-flex; align-items: center; justify-content: center; color: var(--qp-primary-fixed-dim); }
+  .qp-nav-links { display: flex; align-items: center; gap: 32px; margin-left: auto; }
+  .qp-nav-links a { font-weight: 500; font-size: 14.5px; color: var(--qp-on-surface-variant); position: relative; padding: 6px 0; transition: color .15s ease; }
+  .qp-nav-links a:hover { color: var(--qp-primary); }
+  .qp-nav-links a::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 0; height: 1.5px; background: var(--qp-primary); transform: translateX(-50%); transition: width .2s ease; }
+  .qp-nav-links a:hover::after { width: 100%; }
+  .qp-nav-cta { background: var(--qp-primary-container); color: #fff; border: 0; border-radius: var(--qp-radius-full); padding: 12px 20px; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 14px rgba(36, 67, 37, 0.18); display: inline-flex; align-items: center; gap: 8px; transition: opacity .15s ease, transform .15s ease, box-shadow .2s ease; }
+  .qp-nav-cta:hover { opacity: 0.94; box-shadow: 0 6px 18px rgba(36, 67, 37, 0.26); }
+  .qp-nav-cta:active { transform: scale(0.98); }
+  .qp-nav-hamburger { display: none; width: 44px; height: 44px; border: 0; background: transparent; margin-left: auto; cursor: pointer; color: var(--qp-on-surface); align-items: center; justify-content: center; border-radius: var(--qp-radius-full); }
+  .qp-nav-hamburger:hover { background: var(--qp-surface-container); }
+  .qp-nav-hamburger svg { width: 22px; height: 22px; }
+  .qp-mobile-menu { position: fixed; inset: 70px 16px auto 16px; z-index: 49; background: rgba(255,255,255,0.92); backdrop-filter: saturate(140%) blur(20px); border-radius: var(--qp-radius-lg); padding: 16px; box-shadow: var(--qp-shadow-hero); transform-origin: top right; transform: scale(0.96) translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+  .qp-mobile-menu.is-open { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0); }
+  .qp-mobile-menu a { display: block; padding: 14px 12px; font-weight: 500; font-size: 16px; color: var(--qp-on-surface); border-radius: var(--qp-radius-md); }
+  .qp-mobile-menu a:hover { background: var(--qp-surface-container); }
+  .qp-mobile-menu .qp-mobile-cta { margin-top: 8px; width: 100%; background: var(--qp-primary-container); color: #fff; text-align: center; padding: 16px; border-radius: var(--qp-radius-full); font-weight: 600; }
+
+  /* ---------- PAGE HEADER ---------- */
+  .qp-page-head { padding: 160px 0 56px; text-align: center; }
+  .qp-page-head-inner { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+  .qp-page-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--qp-font-body); font-weight: 700; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--qp-success);
+    margin-bottom: 18px;
+  }
+  .qp-page-eyebrow::before {
+    content: ""; width: 24px; height: 1.5px; background: var(--qp-success); opacity: 0.5;
+  }
+  .qp-page-title {
+    font-family: var(--qp-font-display); font-weight: 800;
+    font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.025em;
+    color: var(--qp-on-surface); margin: 0 0 18px; text-wrap: balance;
+  }
+  .qp-page-title em { font-style: normal; color: var(--qp-primary); }
+  .qp-page-lede {
+    font-family: var(--qp-font-body); font-size: 18px; line-height: 1.55;
+    color: var(--qp-on-surface-variant); margin: 0 auto; max-width: 580px; text-wrap: pretty;
+  }
+
+  /* ---------- CATEGORY FILTER PILLS ---------- */
+  .qp-cat-row {
+    max-width: 1100px; margin: 8px auto 56px; padding: 0 32px;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  }
+  .qp-cat-pill {
+    border: 0; background: transparent; cursor: pointer;
+    padding: 10px 16px; border-radius: var(--qp-radius-full);
+    font-family: var(--qp-font-body); font-weight: 600; font-size: 13px;
+    color: var(--qp-on-surface-variant);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .qp-cat-pill:hover { background: var(--qp-surface-container); color: var(--qp-on-surface); }
+  .qp-cat-pill.is-active { background: var(--qp-primary-container); color: #fff; }
+
+  /* ---------- FEATURED HERO ARTICLE ---------- */
+  .qp-blog-list { padding: 0 0 96px; }
+  .qp-blog-list-inner { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  .qp-featured {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px;
+    background: var(--qp-surface-container-lowest);
+    border-radius: var(--qp-radius-lg);
+    padding: 12px;
+    box-shadow: var(--qp-shadow-card);
+    margin-bottom: 56px;
+    transition: transform .25s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow .25s ease;
+  }
+  .qp-featured:hover { transform: translateY(-4px); box-shadow: var(--qp-shadow-hero); }
+  .qp-featured-thumb {
+    border-radius: var(--qp-radius-md);
+    aspect-ratio: 4 / 3;
+    background:
+      radial-gradient(120% 80% at 20% 0%, rgba(172, 208, 167, 0.45), transparent 55%),
+      radial-gradient(80% 80% at 90% 90%, rgba(59, 91, 58, 0.25), transparent 60%),
+      linear-gradient(160deg, #e7e0cf, #c5bea7);
+    min-height: 100%;
+  }
+  .qp-featured-body {
+    padding: 32px 40px 32px 8px;
+    display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  }
+  .qp-featured-meta { display: inline-flex; align-items: center; gap: 10px; }
+  .qp-featured-flag {
+    font-family: var(--qp-font-body); font-weight: 700; font-size: 10.5px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--qp-success);
+  }
+  .qp-featured-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--qp-outline-variant); }
+  .qp-blog-card-cat {
+    display: inline-flex; align-items: center; padding: 6px 12px;
+    border-radius: var(--qp-radius-full); background: var(--qp-success-light);
+    color: var(--qp-success); font-family: var(--qp-font-body);
+    font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .qp-featured-title {
+    font-family: var(--qp-font-display); font-weight: 800;
+    font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -0.02em;
+    color: var(--qp-on-surface); margin: 0; text-wrap: balance;
+  }
+  .qp-featured-excerpt {
+    font-family: var(--qp-font-body); font-size: 16px; line-height: 1.6;
+    color: var(--qp-on-surface-variant); margin: 0; text-wrap: pretty;
+  }
+  .qp-featured-foot {
+    display: inline-flex; align-items: center; gap: 16px; margin-top: 8px;
+    font-family: var(--qp-font-body); font-size: 13px; color: var(--qp-on-secondary-container);
+  }
+  .qp-featured-cta {
+    color: var(--qp-primary); font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .qp-featured-cta .qp-arrow { transition: transform .2s ease; }
+  .qp-featured:hover .qp-featured-cta .qp-arrow { transform: translateX(3px); }
+
+  /* ---------- ARTICLE GRID ---------- */
+  .qp-blog-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .qp-blog-card {
+    background: var(--qp-surface-container-lowest);
+    border-radius: var(--qp-radius-lg); padding: 28px;
+    box-shadow: var(--qp-shadow-card);
+    display: flex; flex-direction: column; gap: 16px;
+    text-decoration: none; color: inherit;
+    transition: transform .25s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow .25s ease;
+  }
+  .qp-blog-card:hover { transform: translateY(-4px); box-shadow: var(--qp-shadow-hero); }
+  .qp-blog-card-cat-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .qp-blog-card-date {
+    font-family: var(--qp-font-body); font-size: 12px;
+    color: var(--qp-on-secondary-container); letter-spacing: 0.01em;
+  }
+  .qp-blog-card-title {
+    font-family: var(--qp-font-display); font-weight: 700; font-size: 18px;
+    line-height: 1.3; letter-spacing: -0.015em; color: var(--qp-on-surface);
+    margin: 0; text-wrap: balance;
+  }
+  .qp-blog-card-excerpt {
+    font-family: var(--qp-font-body); font-size: 14px; line-height: 1.6;
+    color: var(--qp-on-surface-variant); margin: 0; text-wrap: pretty;
+  }
+  .qp-blog-card-link {
+    margin-top: auto; font-family: var(--qp-font-body); font-weight: 600;
+    font-size: 14px; color: var(--qp-primary);
+    display: inline-flex; align-items: center; gap: 6px; padding-top: 8px;
+  }
+  .qp-blog-card-link .qp-arrow { transition: transform .2s ease; }
+  .qp-blog-card:hover .qp-blog-card-link .qp-arrow { transform: translateX(3px); }
+
+  /* Cards hidden by category filter */
+  .qp-blog-card.is-hidden, .qp-featured.is-hidden { display: none; }
+
+  /* Pagination placeholder */
+  .qp-pagination {
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    margin-top: 64px;
+  }
+  .qp-page-btn {
+    width: 40px; height: 40px; border: 0; border-radius: var(--qp-radius-full);
+    background: var(--qp-surface-container); color: var(--qp-on-surface);
+    cursor: pointer; font-family: var(--qp-font-body); font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .qp-page-btn:hover { background: var(--qp-surface-container-high); }
+  .qp-page-btn.is-active { background: var(--qp-primary-container); color: #fff; }
+  .qp-page-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+  .qp-page-btn svg { width: 16px; height: 16px; }
+  .qp-page-ellipsis { color: var(--qp-on-secondary-container); padding: 0 4px; }
+
+  /* ---------- FOOTER (unified) ---------- */
+  .qp-footer { background: var(--qp-surface-container); padding: 72px 0 0; }
+  .qp-footer-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .qp-footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; padding-bottom: 56px; }
+  .qp-footer-brand .qp-logo { margin-bottom: 18px; }
+  .qp-footer-desc { font-family: var(--qp-font-body); font-weight: 400; font-size: 14px; line-height: 1.6; color: var(--qp-on-surface-variant); margin: 0; max-width: 360px; text-wrap: pretty; }
+  .qp-footer-col h4 { font-family: var(--qp-font-body); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qp-on-surface); margin: 0 0 20px; }
+  .qp-footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .qp-footer-col a { font-family: var(--qp-font-body); font-weight: 400; font-size: 14px; color: var(--qp-on-surface-variant); transition: color .15s ease, transform .15s ease; display: inline-block; }
+  .qp-footer-col a:hover { color: var(--qp-primary); transform: translateX(2px); }
+  .qp-footer-bottom { background: var(--qp-surface-container-high); padding: 24px 0; }
+  .qp-footer-bottom-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--qp-font-body); font-size: 13px; color: var(--qp-on-secondary-container); }
+  .qp-footer-bottom-right { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px) {
+    .qp-nav-links, .qp-nav-cta { display: none; }
+    .qp-nav-hamburger { display: inline-flex; }
+    .qp-page-head { padding: 120px 0 40px; }
+    .qp-featured { grid-template-columns: 1fr; gap: 8px; padding: 8px; }
+    .qp-featured-thumb { aspect-ratio: 16 / 9; }
+    .qp-featured-body { padding: 24px 24px 28px; }
+    .qp-blog-grid { grid-template-columns: 1fr; gap: 16px; }
+    .qp-footer { padding-top: 56px; }
+    .qp-footer-grid { grid-template-columns: 1fr; gap: 40px; padding-bottom: 40px; }
+    .qp-footer-desc { max-width: 100%; }
+    .qp-footer-bottom-inner { flex-direction: column; text-align: center; gap: 8px; }
+  }
+  @media (max-width: 520px) {
+    .qp-nav-inner, .qp-page-head-inner, .qp-cat-row, .qp-blog-list-inner,
+    .qp-footer-inner, .qp-footer-bottom-inner { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="qp-nav" id="qp-nav" aria-label="Primary">
+    <div class="qp-nav-inner">
+      <a href="index.html" class="qp-logo" aria-label="QuitPro home">
+        <span class="qp-logo-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 4 13c0-4 3-9 8-11 1 5-1 7-2.5 8.5"/>
+            <path d="M11 20a13 13 0 0 0 9-13c0-2-.5-3-1-4"/>
+          </svg>
+        </span>
+        QuitPro
+      </a>
+      <div class="qp-nav-links">
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#seven-days">The 7 days</a>
+        <a href="index.html#science">The science</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <button class="qp-nav-cta" type="button">
+        Get early access
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </button>
+      <button class="qp-nav-hamburger" id="qp-hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="qp-mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
+    </div>
+    <div class="qp-mobile-menu" id="qp-mobile-menu" role="dialog" aria-label="Menu">
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#seven-days">The 7 days</a>
+      <a href="index.html#science">The science</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="qp-mobile-cta" href="index.html#waitlist">Get early access →</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="qp-page-head">
+    <div class="qp-page-head-inner">
+      <span class="qp-page-eyebrow">The QuitPro Blog</span>
+      <h1 class="qp-page-title">Understanding the trap is the first step <em>out</em>.</h1>
+      <p class="qp-page-lede">Research-backed articles on nicotine psychology, belief systems, and what actually works — for cigarettes, vapes, hookah, and IQOS.</p>
+    </div>
+  </header>
+
+  <!-- CATEGORY FILTER -->
+  <div class="qp-cat-row" role="tablist" aria-label="Filter articles by category">
+    <button class="qp-cat-pill is-active" type="button" data-cat="all" role="tab" aria-selected="true">All</button>
+    <button class="qp-cat-pill" type="button" data-cat="psychology" role="tab" aria-selected="false">Psychology</button>
+    <button class="qp-cat-pill" type="button" data-cat="science" role="tab" aria-selected="false">Science</button>
+    <button class="qp-cat-pill" type="button" data-cat="guide" role="tab" aria-selected="false">Guide</button>
+    <button class="qp-cat-pill" type="button" data-cat="framework" role="tab" aria-selected="false">Framework</button>
+    <button class="qp-cat-pill" type="button" data-cat="practice" role="tab" aria-selected="false">Practice</button>
+  </div>
+
+  <!-- ARTICLE LIST -->
+  <main class="qp-blog-list">
+    <div class="qp-blog-list-inner">
+
+      <!-- Featured -->
+      <a class="qp-featured" href="Blog Article.html" data-cat="science">
+        <div class="qp-featured-thumb" role="img" aria-label="Featured article thumbnail placeholder"></div>
+        <div class="qp-featured-body">
+          <div class="qp-featured-meta">
+            <span class="qp-featured-flag">Featured</span>
+            <span class="qp-featured-sep" aria-hidden="true"></span>
+            <span class="qp-blog-card-cat">Science</span>
+          </div>
+          <h2 class="qp-featured-title">How to quit vaping without willpower: the science of dissolving desire</h2>
+          <p class="qp-featured-excerpt">Willpower fails because it treats the urge as the problem. The urge is downstream of a belief — and once the belief is gone, the urge has nothing to stand on.</p>
+          <div class="qp-featured-foot">
+            <span>8 min read · March 12, 2026</span>
+            <span class="qp-featured-cta">
+              Read article
+              <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Grid of cards -->
+      <div class="qp-blog-grid" id="qp-grid">
+
+        <a class="qp-blog-card" href="Blog Article.html" data-cat="psychology">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Psychology</span>
+            <span class="qp-blog-card-date">Mar 9, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">Why willpower doesn't work for quitting nicotine (and what does)</h3>
+          <p class="qp-blog-card-excerpt">The reason most quit attempts fail isn't lack of discipline. It's that willpower fights the craving — instead of removing the belief that creates it.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/recovery-timeline.html" data-cat="science">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Science</span>
+            <span class="qp-blog-card-date">Mar 4, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">What happens to your body when you quit: hour by hour</h3>
+          <p class="qp-blog-card-excerpt">Within 20 minutes, your heart rate drops. Within 72 hours, your lung capacity increases. Here's the full recovery timeline.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/quit-hookah-guide.html" data-cat="guide">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Guide</span>
+            <span class="qp-blog-card-date">Feb 26, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">How to quit hookah: the guide nobody wrote yet</h3>
+          <p class="qp-blog-card-excerpt">Every cessation resource targets cigarettes. But if you're hooked on hookah, the beliefs keeping you there are the same — and so is the way out.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/borrowed-beliefs.html" data-cat="framework">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Framework</span>
+            <span class="qp-blog-card-date">Feb 19, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">The borrowed beliefs framework: where your nicotine habit came from</h3>
+          <p class="qp-blog-card-excerpt">Every false association a smoker holds was borrowed from one of three lenders — biology, culture, or the people around you. Naming the lender is the first step in returning the belief.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/urge-vs-craving.html" data-cat="psychology">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Psychology</span>
+            <span class="qp-blog-card-date">Feb 12, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">Urge or craving? Learning to tell them apart changes everything</h3>
+          <p class="qp-blog-card-excerpt">An urge is a passing sensation. A craving is an urge plus a story. Once you can hear the difference, the response can stop being automatic.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/anchor-statement.html" data-cat="practice">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Practice</span>
+            <span class="qp-blog-card-date">Feb 5, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">Writing an anchor statement that holds when nothing else will</h3>
+          <p class="qp-blog-card-excerpt">A single sentence, written in your own voice, that you can read in a hard moment. Here's how the strongest ones are built — and the mistakes to avoid.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/dopamine-cycle.html" data-cat="science">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Science</span>
+            <span class="qp-blog-card-date">Jan 29, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">The dopamine cycle, simply explained: why nicotine feels like pleasure</h3>
+          <p class="qp-blog-card-excerpt">Nicotine doesn't add pleasure. It empties the well first, then partly refills it — and your brain interprets the refill as a reward. Here's what's actually happening.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/social-pressure.html" data-cat="practice">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Practice</span>
+            <span class="qp-blog-card-date">Jan 22, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">When your friends still use nicotine: navigating social moments</h3>
+          <p class="qp-blog-card-excerpt">You don't need to lose your circle to leave the substance. A few small reframes about what the smoke break was actually doing for you make the rest easy.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="qp-blog-card" href="blog/iqos-myth.html" data-cat="guide">
+          <div class="qp-blog-card-cat-row">
+            <span class="qp-blog-card-cat">Guide</span>
+            <span class="qp-blog-card-date">Jan 15, 2026</span>
+          </div>
+          <h3 class="qp-blog-card-title">IQOS isn't a step down. It's a different shape of the same trap</h3>
+          <p class="qp-blog-card-excerpt">Heat-not-burn marketing leans on the word "safer." The beliefs keeping you on IQOS are the same ones that kept you on cigarettes. Same lenders, same return.</p>
+          <span class="qp-blog-card-link">Read article
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+      </div>
+
+      <!-- Pagination -->
+      <nav class="qp-pagination" aria-label="Article pagination">
+        <button class="qp-page-btn" type="button" disabled aria-label="Previous page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="qp-page-btn is-active" type="button" aria-current="page">1</button>
+        <button class="qp-page-btn" type="button">2</button>
+        <button class="qp-page-btn" type="button">3</button>
+        <span class="qp-page-ellipsis" aria-hidden="true">…</span>
+        <button class="qp-page-btn" type="button">7</button>
+        <button class="qp-page-btn" type="button" aria-label="Next page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="qp-footer" aria-label="Site footer">
+    <div class="qp-footer-inner">
+      <div class="qp-footer-grid">
+        <div class="qp-footer-brand">
+          <a href="index.html" class="qp-logo" aria-label="QuitPro home">
+            <span class="qp-logo-mark" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 4 13c0-4 3-9 8-11 1 5-1 7-2.5 8.5"/>
+                <path d="M11 20a13 13 0 0 0 9-13c0-2-.5-3-1-4"/>
+              </svg>
+            </span>
+            QuitPro
+          </a>
+          <p class="qp-footer-desc">A 7-day nicotine freedom course for cigarettes, vapes, hookah, and all nicotine products. Built on behavioural science. Designed for transformation.</p>
+        </div>
+        <div class="qp-footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html#how-it-works">How it works</a></li>
+            <li><a href="index.html#seven-days">The 7 days</a></li>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#science">The science</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="qp-footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="qp-footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of service</a></li>
+            <li><a href="refunds.html">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="qp-footer-bottom">
+      <div class="qp-footer-bottom-inner">
+        <span>&copy; 2026 QuitPro. All rights reserved.</span>
+        <span class="qp-footer-bottom-right">
+          Made with clarity in India
+          <span aria-hidden="true">🇮🇳</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Sticky nav
+  (function () {
+    var nav = document.getElementById('qp-nav');
+    function onScroll() {
+      if (window.scrollY > 8) nav.classList.add('is-scrolled'); else nav.classList.remove('is-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // Mobile menu
+  (function () {
+    var btn = document.getElementById('qp-hamburger');
+    var menu = document.getElementById('qp-mobile-menu');
+    btn.addEventListener('click', function () {
+      var open = menu.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+
+  // Category filter
+  (function () {
+    var pills = document.querySelectorAll('.qp-cat-pill');
+    var cards = document.querySelectorAll('[data-cat]');
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var cat = pill.dataset.cat;
+        pills.forEach(function (p) {
+          p.classList.toggle('is-active', p === pill);
+          p.setAttribute('aria-selected', p === pill ? 'true' : 'false');
+        });
+        cards.forEach(function (c) {
+          if (c.classList.contains('qp-cat-pill')) return;
+          var match = (cat === 'all') || (c.dataset.cat === cat);
+          c.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+/* ============================================================
+   QuitPro — Verdant Calm Design System
+   Colors, Typography, Spacing, Radii, Elevation
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* -------- Primary Greens -------- */
+  --qp-primary: #244325;             /* Deep forest — text emphasis, icons, anchors */
+  --qp-primary-container: #3b5b3a;   /* Hero surface / CTA on light */
+  --qp-primary-fixed-dim: #acd0a7;   /* Soft sage — progress fills, success accents */
+
+  /* -------- Secondary / Tertiary -------- */
+  --qp-secondary: #64655f;
+  --qp-secondary-container: #e4e3db;
+  --qp-tertiary: #466644;
+  --qp-tertiary-container: #c7edc1;
+  --qp-neutral: #c8c8c2;
+
+  /* -------- Surfaces (tonal layering) -------- */
+  --qp-surface: #fbf9f4;                       /* Warm off-white canvas */
+  --qp-surface-container-lowest: #ffffff;       /* Cards, tab bar */
+  --qp-surface-container-low: #f5f3ee;          /* Inputs at rest */
+  --qp-surface-container: #f0eee9;              /* Inset within cards */
+  --qp-surface-container-high: #eae8e3;         /* Subtle section breaks */
+
+  /* -------- On-colors (text) -------- */
+  --qp-on-surface: #1b1c19;                    /* Primary text (never #000) */
+  --qp-on-surface-variant: #474742;             /* Secondary text */
+  --qp-on-secondary-container: #64655f;        /* Tertiary text, timestamps */
+  --qp-on-tertiary-container: #c8c8c2;         /* Disabled / placeholder */
+  --qp-outline-variant: #dbdad5;                /* 20% opacity for input ghosts only */
+
+  /* -------- Semantic -------- */
+  --qp-success: #466644;
+  --qp-success-light: #e9f0e9;
+  --qp-amber: #FFF9E6;
+  --qp-error: #ba1a1a;
+  --qp-error-container: #ffdad6;
+
+  /* -------- Radii -------- */
+  --qp-radius-sm: 8px;
+  --qp-radius-md: 12px;
+  --qp-radius-lg: 16px;
+  --qp-radius-xl: 24px;
+  --qp-radius-full: 9999px;
+
+  /* -------- Spacing -------- */
+  --qp-space-xs: 4px;
+  --qp-space-sm: 8px;
+  --qp-space-md: 16px;
+  --qp-space-lg: 24px;
+  --qp-space-xl: 32px;
+  --qp-space-xxl: 48px;
+  --qp-gutter: 16px;
+  --qp-screen-margin: 20px;
+
+  /* -------- Elevation (ambient, diffused — never harsh) -------- */
+  --qp-shadow-card: 0 8px 24px rgba(27, 28, 25, 0.04);
+  --qp-shadow-hero: 0 12px 32px rgba(27, 28, 25, 0.08);
+  --qp-shadow-fab:  0 6px 20px rgba(27, 28, 25, 0.12);
+
+  /* -------- Type families -------- */
+  --qp-font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --qp-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================
+   Typography classes — apply directly for canonical type styles
+   ============================================================ */
+
+.qp-display-lg {
+  font-family: var(--qp-font-display);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--qp-on-surface);
+}
+
+.qp-headline-md {
+  font-family: var(--qp-font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--qp-on-surface);
+}
+
+.qp-headline-sm {
+  font-family: var(--qp-font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--qp-on-surface);
+}
+
+.qp-body-lg {
+  font-family: var(--qp-font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--qp-on-surface);
+}
+
+.qp-body-md {
+  font-family: var(--qp-font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--qp-on-surface-variant);
+}
+
+.qp-body-sm {
+  font-family: var(--qp-font-body);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--qp-on-secondary-container);
+}
+
+.qp-label-lg {
+  font-family: var(--qp-font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.qp-label-md {
+  font-family: var(--qp-font-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.qp-label-sm {
+  font-family: var(--qp-font-body);
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Semantic element defaults — when applied to plain HTML
+   ============================================================ */
+
+.qp-root {
+  background: var(--qp-surface);
+  color: var(--qp-on-surface);
+  font-family: var(--qp-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.qp-root h1 { font: 700 36px/1.1 var(--qp-font-display); letter-spacing: -0.02em; color: var(--qp-on-surface); }
+.qp-root h2 { font: 700 24px/1.2 var(--qp-font-display); letter-spacing: -0.02em; color: var(--qp-on-surface); }
+.qp-root h3 { font: 600 20px/1.3 var(--qp-font-display); letter-spacing: -0.01em; color: var(--qp-on-surface); }
+.qp-root p  { font: 400 16px/1.6 var(--qp-font-body); color: var(--qp-on-surface); }
+
+/* ============================================================
+   Component primitives (cosmetic only — see ui_kits for full)
+   ============================================================ */
+
+.qp-card {
+  background: var(--qp-surface-container-lowest);
+  border-radius: var(--qp-radius-lg);
+  padding: 20px;
+  box-shadow: var(--qp-shadow-card);
+}
+
+.qp-card-inset {
+  background: var(--qp-surface-container);
+  border-radius: var(--qp-radius-md);
+  padding: 16px;
+}
+
+.qp-hero-card {
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(172, 208, 167, 0.18), transparent 60%),
+    linear-gradient(160deg, var(--qp-primary-container), var(--qp-primary));
+  color: var(--qp-surface-container-lowest);
+  border-radius: var(--qp-radius-lg);
+  padding: 24px;
+  box-shadow: var(--qp-shadow-hero);
+}
+
+.qp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--qp-font-body);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  border-radius: var(--qp-radius-full);
+  transition: opacity .15s ease, transform .15s ease, background-color .15s ease;
+}
+.qp-btn:hover { opacity: 0.92; }
+.qp-btn:active { transform: scale(0.98); }
+
+.qp-btn-primary {
+  background: var(--qp-surface-container-lowest);
+  color: var(--qp-on-surface);
+  padding: 16px 22px;
+}
+.qp-btn-primary-on-dark {
+  background: var(--qp-surface-container-lowest);
+  color: var(--qp-primary);
+  padding: 16px 22px;
+}
+.qp-btn-cta {
+  background: var(--qp-primary-container);
+  color: var(--qp-surface-container-lowest);
+  padding: 16px 22px;
+}
+.qp-btn-secondary {
+  background: var(--qp-secondary-container);
+  color: var(--qp-on-surface-variant);
+  padding: 12px 18px;
+}
+.qp-btn-text {
+  background: transparent;
+  color: var(--qp-primary);
+  padding: 8px 4px;
+}
+
+.qp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--qp-radius-full);
+  background: var(--qp-surface-container);
+  color: var(--qp-on-surface-variant);
+  font: 600 12px/1 var(--qp-font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.qp-chip-active {
+  background: var(--qp-primary-container);
+  color: var(--qp-surface-container-lowest);
+}
+.qp-chip-on-dark {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--qp-surface-container-lowest);
+  backdrop-filter: blur(6px);
+}
+
+.qp-badge-done {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--qp-radius-full);
+  background: var(--qp-success-light);
+  color: var(--qp-success);
+  font: 700 10px/1 var(--qp-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.qp-input {
+  width: 100%;
+  background: var(--qp-surface-container-low);
+  border: 0;
+  border-radius: var(--qp-radius-md);
+  padding: 16px;
+  font: 400 16px/1.4 var(--qp-font-body);
+  color: var(--qp-on-surface);
+  outline: none;
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+.qp-input::placeholder { color: var(--qp-on-tertiary-container); }
+.qp-input:focus {
+  background: var(--qp-surface-container-lowest);
+  box-shadow: inset 0 0 0 1px rgba(219, 218, 213, 0.6);
+}
+
+.qp-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--qp-radius-full);
+  background: var(--qp-surface-container-high);
+  overflow: hidden;
+}
+.qp-progress-track--on-dark { background: rgba(255,255,255,0.18); }
+.qp-progress-fill {
+  height: 100%;
+  border-radius: var(--qp-radius-full);
+  background: var(--qp-primary-fixed-dim);
+}
+.qp-progress-fill--on-dark { background: var(--qp-surface-container-lowest); }
